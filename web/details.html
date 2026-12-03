@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Details · The Aura Farmers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- script.js: footer year. supabase.js: loads the game. details.js: builds the page -->
+    <script src="script.js" defer></script>
+    <script src="supabase.js" defer></script>
+    <script src="details.js" defer></script>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="gaming.html">Home</a></li>
+            <li><a href="games.html" class="current">Games</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div>
+            <h1 id="game-title">Game Details</h1>
+        </div>
+    </header>
+
+    <main>
+        <p><a href="games.html">&larr; Back to games</a></p>
+        <p id="game-status" role="status">Loading...</p>
+
+        <!-- Filled in by details.js -->
+        <section id="game-details" class="card" hidden>
+            <p id="game-info"></p>
+            <p id="game-price"></p>
+            <p id="game-description"></p>
+            <p id="game-platforms"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> The Aura Farmers</p>
+        <a href="https://github.com/dzemal5/CSC441-TheAuraFarmers" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+</body>
+
+</html>

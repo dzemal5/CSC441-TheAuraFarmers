@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games · The Aura Farmers</title>
+
+    <!-- A typeface I chose -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- script.js: footer year. supabase.js: loads the games. games.js: builds the list -->
+    <script src="script.js" defer></script>
+    <script src="supabase.js" defer></script>
+    <script src="games.js" defer></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="gaming.html">Home</a></li>
+            <li><a href="games.html" class="current">Games</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div>
+            <h1>Games</h1>
+            <p>Browse games by platform and genre.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- The game list, filled in by games.js -->
+        <section id="games">
+            <h2>Browse games</h2>
+
+            <!-- Platform tabs: Xbox, PlayStation, Nintendo, PC -->
+            <div id="platform-buttons" class="buttons"></div>
+            <!-- The systems inside the platform you picked -->
+            <div id="system-buttons" class="buttons"></div>
+
+            <div class="controls">
+                <label for="genre-select">Genre</label>
+                <select id="genre-select"></select>
+
+                <button id="swipe-button" type="button">Swipe</button>
+                <button id="list-button" type="button">List</button>
+            </div>
+
+            <p id="game-status" role="status"></p>
+            <div id="game-list" class="game-list swipe"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> The Aura Farmers</p>
+        <a href="https://github.com/dzemal5/CSC441-TheAuraFarmers" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+</body>
+
+</html>

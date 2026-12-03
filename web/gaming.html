@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Collection · The Aura Farmers</title>
+
+    <!-- A typeface I chose -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- script.js: footer year. supabase.js: loads the games. home.js: builds the page -->
+    <script src="script.js" defer></script>
+    <script src="supabase.js" defer></script>
+    <script src="home.js" defer></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="gaming.html" class="current">Home</a></li>
+            <li><a href="games.html">Games</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div>
+            <h1>Game Collection</h1>
+            <p>See what is trending, then head to the Games tab to browse.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- The trending game, filled in by games.js -->
+        <section id="trending" class="card">
+            <p class="label">Trending on Twitch</p>
+            <h2 id="trending-title"></h2>
+            <p id="trending-info"></p>
+            <p id="trending-description"></p>
+            <p>
+                <a id="trending-watch" href="#" target="_blank" rel="noopener">Watch live</a> |
+                <a id="trending-trailer" href="#" target="_blank" rel="noopener">Trailer</a>
+            </p>
+            <h3>Also trending</h3>
+            <ul id="also-trending"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> The Aura Farmers</p>
+        <a href="https://github.com/dzemal5/CSC441-TheAuraFarmers" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+</body>
+
+</html>
