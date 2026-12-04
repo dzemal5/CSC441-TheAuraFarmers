@@ -19,6 +19,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 
 
 @Composable
@@ -132,7 +135,30 @@ fun GameListScreen(
                             AuraColors.Border
                         )
                     ) {
-                        Row(
+                        val imageUrl = game.img_url
+
+
+                        Column {
+
+                            if (!imageUrl.isNullOrBlank()) {
+
+                                AsyncImage(
+                                    model = imageUrl,
+                                    contentDescription = "${game.title} cover",
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(170.dp)
+                                        .clip(
+                                            RoundedCornerShape(
+                                                topStart = 12.dp,
+                                                topEnd = 12.dp
+                                            )
+                                        ),
+                                    contentScale = ContentScale.Crop
+                                )
+                            }
+
+                            Row(
                             modifier = Modifier.height(IntrinsicSize.Min)
                         ) {
 
@@ -179,15 +205,6 @@ fun GameListScreen(
                                 Spacer(modifier = Modifier.height(12.dp))
 
 
-                                // ///////////////////
-                                // CHANGED: Genre information.
-                                //
-                                // Separates the category label
-                                // from the actual genre value.
-                                // Matches the website's uppercase
-                                // label styling.
-                                // ///////////////////
-
                                 Text(
                                     text = "GENRE",
                                     color = AuraColors.Muted,
@@ -204,13 +221,6 @@ fun GameListScreen(
                                 Spacer(modifier = Modifier.height(8.dp))
 
 
-                                // ///////////////////
-                                // CHANGED: Rating.
-                                //
-                                // Uses gold to make the rating
-                                // stand out from the other information.
-                                // ///////////////////
-
                                 Text(
                                     text = "Rating: ${game.rating}",
                                     color = AuraColors.Accent,
@@ -224,4 +234,4 @@ fun GameListScreen(
             }
         }
     }
-}
+}}

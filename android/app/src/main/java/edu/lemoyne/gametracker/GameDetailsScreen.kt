@@ -19,6 +19,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.clip
+
 @Composable
 fun GameDetailsScreen(
     game: Game?,
@@ -84,6 +88,21 @@ fun GameDetailsScreen(
             )
         } else if (game != null) {
 
+            if (!game.img_url.isNullOrBlank()) {
+
+                AsyncImage(
+                    model = game.img_url,
+                    contentDescription = "${game.title} cover",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp)
+                        .clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Crop
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+            }
+
             Text(
                 text = game.title,
                 style = MaterialTheme.typography.headlineLarge,
@@ -144,7 +163,6 @@ fun GameDetailsScreen(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
 
-                        // Card heading
                         Text(
                             text = "INFORMATION",
                             color = AuraColors.Accent,
@@ -165,10 +183,6 @@ fun GameDetailsScreen(
                         DetailRow(
                             label = "Release Year",
                             value = game.release_year.toString()
-                        )
-                        DetailRow(
-                            label = "Image Url",
-                            value = game.img_url.toString()
                         )
 
                         DetailRow(
