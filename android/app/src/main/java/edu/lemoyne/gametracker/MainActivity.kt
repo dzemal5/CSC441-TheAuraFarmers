@@ -7,9 +7,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import edu.lemoyne.gametracker.ui.theme.AuraColors
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -32,13 +35,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import edu.lemoyne.gametracker.ui.theme.GameTrackerTheme
 
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             GameTrackerTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize(), containerColor = AuraColors.Background) { innerPadding ->
                     GamingTrackerApp(
                         modifier = Modifier.padding(innerPadding)
                     )
@@ -66,26 +70,29 @@ fun GamingTrackerApp(
     LaunchedEffect(Unit) {
         gameViewModel.loadGames()
     }
-
-    if (showDetails) {
-        GameDetailsScreen(
-            game = selectedGame,
-            isLoading = isLoading,
-            errorMessage = errorMessage,
-            onBack = {
-                showDetails = false
-            }
-        )
-    } else {
-        GameListScreen(
-            games = games,
-            isLoading = isLoading,
-            errorMessage = errorMessage,
-            onGameClick = { gameId ->
-                gameViewModel.loadGameById(gameId)
-                showDetails = true
-            }
-        )
+    Box(
+        modifier = modifier.fillMaxSize()
+    ) {
+        if (showDetails) {
+            GameDetailsScreen(
+                game = selectedGame,
+                isLoading = isLoading,
+                errorMessage = errorMessage,
+                onBack = {
+                    showDetails = false
+                }
+            )
+        } else {
+            GameListScreen(
+                games = games,
+                isLoading = isLoading,
+                errorMessage = errorMessage,
+                onGameClick = { gameId ->
+                    gameViewModel.loadGameById(gameId)
+                    showDetails = true
+                }
+            )
+        }
     }
 }
 
