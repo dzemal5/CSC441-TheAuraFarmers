@@ -1,52 +1,113 @@
 // Builds the home page. The games come from Supabase (see supabase.js).
 
-// ---------- Trending game ----------
+// A small card that links to the game's Details page
+function makeTile(game) {
+    const tile = document.createElement("a");
+    tile.className = "game";
+    tile.href = "details.html?id=" + encodeURIComponent(game.id);
 
-// 414000 becomes "414K"
-function formatViewers(number) {
-    return Math.round(number / 1000) + "K";
+    const cover = document.createElement("img");
+    cover.className = "cover";
+    cover.alt = game.title;
+    if (game.img_url) {
+        cover.src = game.img_url;
+    }
+    // A broken link leaves a plain box with the title
+    cover.addEventListener("error", function () {
+        cover.removeAttribute("src");
+    });
+
+    const body = document.createElement("div");
+    body.className = "game-body";
+    const title = document.createElement("h3");
+    title.textContent = game.title;
+    const info = document.createElement("small");
+    info.textContent = game.genre + " · " + game.release_year;
+    body.append(title, info);
+
+    tile.append(cover, body);
+    return tile;
 }
 
-function showTrending(games) {
-    // Only games with a viewers number, most watched first
-    const trending = games.filter(function (game) {
-        return game.viewers;
-    });
-    trending.sort(function (a, b) {
-        return b.viewers - a.viewers;
-    });
+// A heading with a row of tiles under it
+function addShelf(name, games) {
+    if (games.length === 0) {
+        return;
+    }
+    const heading = document.createElement("h2");
+    heading.textContent = name;
+    const row = document.createElement("div");
+    row.className = "game-list swipe";
+    for (const game of games) {
+        row.appendChild(makeTile(game));
+    }
+    document.querySelector("#shelves").append(heading, row);
+}
 
-    // Hide the box if no game has a viewers number yet
-    if (trending.length < 4) {
-        document.querySelector("#trending").hidden = true;
+function showShelves(games) {
+    const thisYear = new Date().getFullYear();
+    addShelf("Coming soon", games.filter(function (game) {
+        return Number(game.release_year) > thisYear;
+    }));
+    for (const platform of PLATFORMS) {
+        addShelf(platform, games.filter(function (game) {
+            return game.platform === platform;
+        }));
+    }
+}
+
+function showLatest(games) {
+    if (games.length === 0) {
+        document.querySelector("#latest").hidden = true;
         return;
     }
 
-    const top = trending[0];
-    const search = encodeURIComponent(top.title);
+    // Newest release year first
+    games.sort(function (a, b) {
+        return Number(b.release_year) - Number(a.release_year);
+    });
 
-    document.querySelector("#trending-title").textContent = top.title;
-    document.querySelector("#trending-info").textContent =
-        formatViewers(top.viewers) + " watching · " + top.year + " · " + top.genre + " · " + (top.platforms || []).join(", ");
-    document.querySelector("#trending-description").textContent = top.description;
-    document.querySelector("#trending-watch").href = "https://www.twitch.tv/search?term=" + search;
-    document.querySelector("#trending-trailer").href = "https://www.youtube.com/results?search_query=" + search + "+official+trailer";
-    document.querySelector("#trending").style.borderLeftColor = top.color || "#444";
+    const top = games[0];
+    document.querySelector("#latest-title").textContent = top.title;
+    if (top.img_url) {
+        const image = document.querySelector("#latest-image");
+        // Hide the picture if the link is broken
+        image.addEventListener("error", function () {
+            image.hidden = true;
+        });
+        image.src = top.img_url;
+        image.alt = top.title + " cover";
+        image.hidden = false;
+    }
+    document.querySelector("#latest-info").textContent =
+        top.release_year + " · " + top.genre + " · " + top.platform;
+    document.querySelector("#latest-description").textContent = top.description;
+    document.querySelector("#latest-link").href = "details.html?id=" + encodeURIComponent(top.id);
 
-    // The next three go in the "Also trending" list
-    const alsoList = document.querySelector("#also-trending");
-    for (let i = 1; i <= 3; i++) {
+    // The next three go in the "Also new" list
+    const alsoList = document.querySelector("#also-latest");
+    for (const game of games.slice(1, 4)) {
+        const link = document.createElement("a");
+        link.href = "details.html?id=" + encodeURIComponent(game.id);
+        link.textContent = game.title + " (" + game.release_year + ")";
         const item = document.createElement("li");
-        item.textContent = (i + 1) + ". " + trending[i].title + " (" + formatViewers(trending[i].viewers) + " watching)";
+        item.appendChild(link);
         alsoList.appendChild(item);
     }
 }
 
 async function start() {
     try {
-        showTrending(await getGames());
+        const games = await getGames();
+        // "Latest release" should not include games that are not out yet
+        const released = games.filter(function (game) {
+            return Number(game.release_year) <= new Date().getFullYear();
+        });
+        showLatest(released);
+        showShelves(games);
     } catch (error) {
-        document.querySelector("#trending").hidden = true;
+        document.querySelector("#latest").hidden = true;
+        document.querySelector("#shelves").textContent = "Could not load games: " + error.message;
         console.error(error);
     }
 }

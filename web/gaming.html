@@ -30,24 +30,25 @@
     <header>
         <div>
             <h1>Game Collection</h1>
-            <p>See what is trending, then head to the Games tab to browse.</p>
+            <p>See the latest releases, then head to the Games tab to browse.</p>
         </div>
     </header>
 
     <main>
-        <!-- The trending game, filled in by games.js -->
-        <section id="trending" class="card">
-            <p class="label">Trending on Twitch</p>
-            <h2 id="trending-title"></h2>
-            <p id="trending-info"></p>
-            <p id="trending-description"></p>
-            <p>
-                <a id="trending-watch" href="#" target="_blank" rel="noopener">Watch live</a> |
-                <a id="trending-trailer" href="#" target="_blank" rel="noopener">Trailer</a>
-            </p>
-            <h3>Also trending</h3>
-            <ul id="also-trending"></ul>
+        <!-- The newest game, filled in by home.js -->
+        <section id="latest" class="card">
+            <p class="label">Latest release</p>
+            <h2 id="latest-title"></h2>
+            <img id="latest-image" class="latest-image" alt="" hidden>
+            <p id="latest-info"></p>
+            <p id="latest-description"></p>
+            <p><a id="latest-link" href="games.html">View details</a></p>
+            <h3>Also new</h3>
+            <ul id="also-latest"></ul>
         </section>
+
+        <!-- Rows of games, filled in by home.js -->
+        <section id="shelves"></section>
     </main>
 
     <footer>
