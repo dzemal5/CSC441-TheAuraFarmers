@@ -15,9 +15,9 @@ data class Game (
     @SerialName("genre"        ) var genre       : String,
     @SerialName("platform"     ) var platform    : String,
     @SerialName("developer"    ) var developer   : String,
-    @SerialName("release_year" ) var releaseYear : String,
+    @SerialName("release_year" ) var release_year : String,
     @SerialName("rating"       ) var rating      : String,
     @SerialName("price"        ) var price       : String,
     @SerialName("created_at"   ) var createdAt   : String,
-    @SerialName("img_url"      ) var imgUrl      : String? = null
+    @SerialName("img_url"      ) var img_url      : String? = null
 )
