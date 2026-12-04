@@ -23,11 +23,22 @@ async function start() {
 
     document.title = game.title + " · The Aura Farmers";
     document.querySelector("#game-title").textContent = game.title;
-    document.querySelector("#game-info").textContent = game.genre + " · " + game.year;
+    document.querySelector("#game-info").textContent = game.genre + " · " + game.release_year;
+    document.querySelector("#game-developer").textContent = "Developer: " + game.developer;
+    document.querySelector("#game-rating").textContent = "Rating: " + game.rating;
     document.querySelector("#game-price").textContent = game.price;
     document.querySelector("#game-description").textContent = game.description;
-    document.querySelector("#game-platforms").textContent = (game.platforms || []).join(" · ");
-    document.querySelector("#game-details").style.borderLeftColor = game.color || "#444";
+    document.querySelector("#game-platforms").textContent = game.platform;
+    if (game.img_url) {
+        const image = document.querySelector("#game-image");
+        image.src = game.img_url;
+        image.alt = game.title + " cover";
+        // Hide the picture if the link is broken
+        image.addEventListener("error", function () {
+            image.hidden = true;
+        });
+        image.hidden = false;
+    }
     document.querySelector("#game-details").hidden = false;
     detailStatus.textContent = "";
 }

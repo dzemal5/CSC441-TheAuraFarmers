@@ -1,19 +1,10 @@
 // Builds the Games list page. The games come from Supabase (see supabase.js).
 
-// Platform tabs: each top-level platform lists its systems / stores
-const PLATFORMS = {
-    "Xbox": ["Xbox Series X|S", "Xbox One", "Xbox 360", "Original Xbox"],
-    "PlayStation": ["PS5", "PS4", "PS3", "PS2", "PS Vita", "PSP"],
-    "Nintendo": ["Switch", "Wii U", "Wii", "3DS", "GameCube"],
-    "PC": ["Steam", "Epic Games", "Riot Games", "Battle.net", "EA app"]
-};
-
 // The games, filled in from Supabase when the page loads
 let GAMES = [];
 
 // The page elements we fill in
 const platformButtons = document.querySelector("#platform-buttons");
-const systemButtons = document.querySelector("#system-buttons");
 const genreSelect = document.querySelector("#genre-select");
 const swipeButton = document.querySelector("#swipe-button");
 const listButton = document.querySelector("#list-button");
@@ -22,10 +13,9 @@ const gameList = document.querySelector("#game-list");
 
 // What the visitor has picked so far
 let selectedPlatform = "All";
-let selectedSystem = "All";
 let selectedGenre = "All";
 
-// ---------- Platform and system buttons ----------
+// ---------- Platform buttons ----------
 
 // Makes a row of buttons. The one named `selected` gets the "current" look.
 // When one is clicked, `onPick` runs with its name.
@@ -46,37 +36,28 @@ function makeButtons(container, names, selected, onPick) {
 }
 
 function showPlatformButtons() {
-    const names = ["All"].concat(Object.keys(PLATFORMS));
+    const names = ["All"].concat(PLATFORMS);
     makeButtons(platformButtons, names, selectedPlatform, function (name) {
         selectedPlatform = name;
-        selectedSystem = "All";
         showPlatformButtons();
-        showSystemButtons();
-        showGames();
-    });
-}
-
-// The row under the platforms: Switch, Wii U, 3DS... (hidden on "All")
-function showSystemButtons() {
-    systemButtons.replaceChildren();
-    if (selectedPlatform === "All") {
-        return;
-    }
-    const names = ["All"].concat(PLATFORMS[selectedPlatform]);
-    makeButtons(systemButtons, names, selectedSystem, function (name) {
-        selectedSystem = name;
-        showSystemButtons();
         showGames();
     });
 }
 
 // ---------- Genre dropdown ----------
 
+// "Sandbox, Survival" becomes ["Sandbox", "Survival"]
+function genresOf(game) {
+    return game.genre.split(", ");
+}
+
 function showGenreOptions() {
     const genres = [];
     for (const game of GAMES) {
-        if (!genres.includes(game.genre)) {
-            genres.push(game.genre);
+        for (const genre of genresOf(game)) {
+            if (!genres.includes(genre)) {
+                genres.push(genre);
+            }
         }
     }
     genres.sort();
@@ -98,20 +79,10 @@ genreSelect.addEventListener("change", function () {
 
 // Does this game match what the visitor picked?
 function matches(game) {
-    if (selectedSystem !== "All") {
-        if (!(game.platforms || []).includes(selectedSystem)) {
-            return false;
-        }
-    } else if (selectedPlatform !== "All") {
-        const systems = PLATFORMS[selectedPlatform];
-        const onPlatform = (game.platforms || []).some(function (p) {
-            return systems.includes(p);
-        });
-        if (!onPlatform) {
-            return false;
-        }
+    if (selectedPlatform !== "All" && game.platform !== selectedPlatform) {
+        return false;
     }
-    if (selectedGenre !== "All" && game.genre !== selectedGenre) {
+    if (selectedGenre !== "All" && !genresOf(game).includes(selectedGenre)) {
         return false;
     }
     return true;
@@ -133,29 +104,18 @@ function makeCard(game) {
         }
     });
 
-    // The colored box on top. Hovering it shows the gameplay preview.
-    const cover = document.createElement("div");
+    // The cover art on top
+    const cover = document.createElement("img");
     cover.className = "cover";
-    cover.style.background = game.color || "#444";
-
-    const preview = document.createElement("div");
-    preview.className = "preview";
-    if (game.video) {
-        const video = document.createElement("video");
-        video.src = game.video;
-        video.muted = true;
-        video.loop = true;
-        preview.appendChild(video);
-        card.addEventListener("mouseenter", function () {
-            video.play();
-        });
-        card.addEventListener("mouseleave", function () {
-            video.pause();
-        });
-    } else {
-        preview.textContent = "Gameplay preview";
+    cover.alt = game.title + " cover";
+    // A broken link leaves a plain box with the title instead of a broken icon
+    cover.addEventListener("error", function () {
+        cover.removeAttribute("src");
+        cover.alt = game.title;
+    });
+    if (game.img_url) {
+        cover.src = game.img_url;
     }
-    cover.appendChild(preview);
 
     // The text under it
     const body = document.createElement("div");
@@ -164,7 +124,7 @@ function makeCard(game) {
     const title = document.createElement("h3");
     title.textContent = game.title;
     const info = document.createElement("small");
-    info.textContent = game.genre + " · " + game.year;
+    info.textContent = game.genre + " · " + game.release_year;
     const price = document.createElement("p");
     price.className = "price";
     price.textContent = game.price;
@@ -172,7 +132,7 @@ function makeCard(game) {
     description.className = "description";
     description.textContent = game.description;
     const platforms = document.createElement("small");
-    platforms.textContent = (game.platforms || []).join(" · ");
+    platforms.textContent = game.platform;
 
     body.append(title, info, price, description, platforms);
     card.append(cover, body);
@@ -219,7 +179,6 @@ async function start() {
         return;
     }
     showPlatformButtons();
-    showSystemButtons();
     showGenreOptions();
     showGames();
 }
